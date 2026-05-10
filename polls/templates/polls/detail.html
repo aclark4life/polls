@@ -1,0 +1,15 @@
+{% extends "polls/base.html" %}
+{% block title %}{{ question.question_text }}{% endblock %}
+{% block content %}
+<h1>{{ question.question_text }}</h1>
+<form action="{% url 'polls:vote' question.pk %}" method="post">{% csrf_token %}
+  {% for choice in question.choices %}
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="choice" id="choice{{ forloop.counter0 }}" value="{{ forloop.counter0 }}">
+    <label class="form-check-label" for="choice{{ forloop.counter0 }}">{{ choice.choice_text }}</label>
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary mt-3">Vote</button>
+</form>
+{% if question.tags %}<p class="mt-3"><small>Tags: {{ question.tags|join:", " }}</small></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "polls/base.html" %}
+{% block title %}Results: {{ question.question_text }}{% endblock %}
+{% block content %}
+<h1>{{ question.question_text }}</h1>
+<ul class="list-group">
+  {% for choice in question.choices %}
+  <li class="list-group-item d-flex justify-content-between">
+    <span>{{ choice.choice_text }}</span>
+    <span class="badge bg-secondary">{{ choice.votes }} vote{{ choice.votes|pluralize }}</span>
+  </li>
+  {% endfor %}
+</ul>
+<p class="mt-3"><a href="{% url 'polls:detail' question.pk %}">Vote again?</a></p>
+{% endblock %}

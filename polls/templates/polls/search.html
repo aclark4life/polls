@@ -1,0 +1,27 @@
+{% extends "polls/base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form method="get" class="mb-3">
+  <div class="input-group">
+    <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Search question text or tags...">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+{% if q %}
+  {% if mode == "atlas" %}
+    <div class="alert alert-success">Atlas Search active.</div>
+  {% elif mode == "fallback" %}
+    <div class="alert alert-warning">Atlas Search unavailable; using <code>icontains</code> fallback.</div>
+  {% endif %}
+  {% if results %}
+    <ul class="list-group">
+      {% for question in results %}
+      <li class="list-group-item"><a href="{% url 'polls:detail' question.pk %}">{{ question.question_text }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No matches.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}
